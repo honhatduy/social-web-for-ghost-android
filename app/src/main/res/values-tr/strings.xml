@@ -33,6 +33,8 @@
     <string name="reader_following">Takip edilenler</string>
     <string name="reader_topics_choose">Konular</string>
     <string name="reader_topics_title">Okuyucudaki konular</string>
+    <string name="reader_show_list">Liste olarak göster</string>
+    <string name="reader_show_magazine">Dergi olarak göster</string>
     <string name="reader_topics_note">Seçtiğin her konu burada Takip edilenler’in yanında kendi sayfasını alır. Bir konuyu Keşfet’te de sabitleyebilirsin.</string>
     <string name="reader_topic_empty">Bu konuda henüz makale yok. Tekrar denemek için aşağı çekin.</string>
     <string name="nav_reader">Okuyucu</string>

@@ -138,4 +138,7 @@ class FeedViewModel @AssistedInject constructor(
     fun savedPosition(accountId: String): SavedFeedPosition? = settings.feedPosition(accountId, feedName)
 
     fun savePosition(accountId: String, position: SavedFeedPosition) = settings.saveFeedPosition(accountId, feedName, position)
+
+    /** Switches the Reader between its magazine and list layouts. */
+    fun setReaderList(list: Boolean) = settings.setReaderList(list)
 }

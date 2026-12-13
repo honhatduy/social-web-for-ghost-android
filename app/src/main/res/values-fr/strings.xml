@@ -33,6 +33,8 @@
     <string name="reader_following">Abonnements</string>
     <string name="reader_topics_choose">Sujets</string>
     <string name="reader_topics_title">Sujets dans le lecteur</string>
+    <string name="reader_show_list">Afficher en liste</string>
+    <string name="reader_show_magazine">Afficher en magazine</string>
     <string name="reader_topics_note">Chaque sujet choisi a sa propre page ici, à côté d’Abonnements. Vous pouvez aussi épingler un sujet depuis Explorer.</string>
     <string name="reader_topic_empty">Aucun article dans ce sujet pour l\'instant. Tirez vers le bas pour réessayer.</string>
     <string name="nav_reader">Lecteur</string>

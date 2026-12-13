@@ -33,6 +33,8 @@
     <string name="reader_following">Följer</string>
     <string name="reader_topics_choose">Ämnen</string>
     <string name="reader_topics_title">Ämnen i läsaren</string>
+    <string name="reader_show_list">Visa som lista</string>
+    <string name="reader_show_magazine">Visa som magasin</string>
     <string name="reader_topics_note">Varje ämne du väljer får en egen sida här, bredvid Följer. Du kan också fästa ett ämne under Utforska.</string>
     <string name="reader_topic_empty">Inga artiklar i det här ämnet än. Dra nedåt för att försöka igen.</string>
     <string name="nav_reader">Läsare</string>

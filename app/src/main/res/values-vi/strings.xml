@@ -33,6 +33,8 @@
     <string name="reader_following">Đang theo dõi</string>
     <string name="reader_topics_choose">Chủ đề</string>
     <string name="reader_topics_title">Chủ đề bạn muốn Đọc</string>
+    <string name="reader_show_list">Hiện dạng danh sách</string>
+    <string name="reader_show_magazine">Hiện dạng tạp chí</string>
     <string name="reader_topics_note">Mỗi chủ đề bạn chọn sẽ có trang riêng ở đây, bên cạnh Đang theo dõi. Bạn cũng có thể ghim chủ đề trong Khám phá.</string>
     <string name="reader_topic_empty">Chưa có bài viết nào trong chủ đề này. Kéo xuống để thử lại.</string>
     <string name="nav_reader">Đọc</string>

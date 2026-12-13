@@ -35,6 +35,8 @@
     <string name="reader_following">Following</string>
     <string name="reader_topics_choose">Topics</string>
     <string name="reader_topics_title">Topics in your Reader</string>
+    <string name="reader_show_list">Show as list</string>
+    <string name="reader_show_magazine">Show as magazine</string>
     <string name="reader_topics_note">Each topic you pick gets its own page here, next to Following. You can also pin a topic in Explore.</string>
     <string name="reader_topic_empty">No articles in this topic yet. Pull down to try again.</string>
 

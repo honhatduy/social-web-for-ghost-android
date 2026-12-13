@@ -292,6 +292,16 @@ class AppSettings @Inject constructor(@ApplicationContext context: Context) {
         _smartCrop.value = enabled
     }
 
+    private val _readerList = MutableStateFlow(prefs.getBoolean(KeyReaderList, false))
+
+    /** Whether the Reader lists its articles as rows with an excerpt, instead of as a magazine of covers. Device-wide. */
+    val readerList: StateFlow<Boolean> = _readerList.asStateFlow()
+
+    fun setReaderList(list: Boolean) {
+        prefs.edit { putBoolean(KeyReaderList, list) }
+        _readerList.value = list
+    }
+
     private fun readAccountColors(): Map<String, AccountColors> =
         prefs.all.keys.filter { it.startsWith(KeyColorSource) }.associate { key ->
             val id = key.removePrefix(KeyColorSource)
@@ -322,5 +332,6 @@ class AppSettings @Inject constructor(@ApplicationContext context: Context) {
         private const val KeyFediverseEnabled = "fediverse_explore"
         private const val KeyFediverseServer = "fediverse_explore_server"
         private const val KeySmartCrop = "smart_crop"
+        private const val KeyReaderList = "reader_list"
     }
 }

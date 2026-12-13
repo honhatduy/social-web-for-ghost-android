@@ -33,6 +33,8 @@
     <string name="reader_following">Følger</string>
     <string name="reader_topics_choose">Emner</string>
     <string name="reader_topics_title">Emner i læseren</string>
+    <string name="reader_show_list">Vis som liste</string>
+    <string name="reader_show_magazine">Vis som magasin</string>
     <string name="reader_topics_note">Hvert emne, du vælger, får sin egen side her ved siden af Følger. Du kan også fastgøre et emne under Udforsk.</string>
     <string name="reader_topic_empty">Ingen artikler i dette emne endnu. Træk ned for at prøve igen.</string>
     <string name="nav_reader">Læser</string>

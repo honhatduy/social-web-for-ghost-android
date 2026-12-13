@@ -33,6 +33,8 @@
     <string name="reader_following">Seguindo</string>
     <string name="reader_topics_choose">Temas</string>
     <string name="reader_topics_title">Temas no leitor</string>
+    <string name="reader_show_list">Ver como lista</string>
+    <string name="reader_show_magazine">Ver como revista</string>
     <string name="reader_topics_note">Cada tema que escolher tem aqui a sua própria página, ao lado de Seguindo. Também pode fixar um tema em Explorar.</string>
     <string name="reader_topic_empty">Ainda não há artigos neste tópico. Puxe para baixo para tentar de novo.</string>
     <string name="nav_reader">Leitor</string>

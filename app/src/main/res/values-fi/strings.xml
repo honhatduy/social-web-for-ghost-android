@@ -33,6 +33,8 @@
     <string name="reader_following">Seurattavat</string>
     <string name="reader_topics_choose">Aiheet</string>
     <string name="reader_topics_title">Aiheet lukijassa</string>
+    <string name="reader_show_list">Näytä luettelona</string>
+    <string name="reader_show_magazine">Näytä lehtenä</string>
     <string name="reader_topics_note">Jokainen valitsemasi aihe saa tänne oman sivun Seurattavien viereen. Voit kiinnittää aiheen myös Tutki-välilehdellä.</string>
     <string name="reader_topic_empty">Tässä aiheessa ei ole vielä artikkeleita. Yritä uudelleen vetämällä alas.</string>
     <string name="nav_reader">Lukija</string>

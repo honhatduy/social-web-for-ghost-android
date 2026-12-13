@@ -33,6 +33,8 @@
     <string name="reader_following">Seguiti</string>
     <string name="reader_topics_choose">Argomenti</string>
     <string name="reader_topics_title">Argomenti nel lettore</string>
+    <string name="reader_show_list">Mostra come elenco</string>
+    <string name="reader_show_magazine">Mostra come rivista</string>
     <string name="reader_topics_note">Ogni argomento che scegli ha qui una sua pagina, accanto a Seguiti. Puoi fissare un argomento anche da Esplora.</string>
     <string name="reader_topic_empty">Ancora nessun articolo in questo argomento. Scorri verso il basso per riprovare.</string>
     <string name="nav_reader">Lettore</string>

@@ -108,6 +108,7 @@ import co.magicpages.socialweb.ui.posts.LocalLinkedPosts
 import co.magicpages.socialweb.ui.posts.LocalMediaPrefetcher
 import co.magicpages.socialweb.ui.posts.MediaPrefetcher
 import co.magicpages.socialweb.ui.posts.LocalShowSensitiveMedia
+import co.magicpages.socialweb.ui.posts.LocalReaderList
 import co.magicpages.socialweb.ui.profile.FollowsScreen
 import co.magicpages.socialweb.ui.profile.ProfileScreen
 import co.magicpages.socialweb.ui.reach.PostReachScreen
@@ -286,6 +287,9 @@ class AppViewModel @Inject constructor(
     /** Whether sensitive media shows without a tap, through [LocalShowSensitiveMedia]. */
     val sensitiveMedia: SensitiveMediaPreference,
 ) : ViewModel() {
+    /** Whether the Reader lists its articles as rows, through [LocalReaderList]. */
+    val readerList: StateFlow<Boolean> = settings.readerList
+
     private var generation = 0
 
     /** What the app shows: loading until the stored accounts have been read, then login or the active account's screens. */
@@ -368,6 +372,7 @@ fun AppRoot(viewModel: AppViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val ownProfile by viewModel.ownProfile.collectAsStateWithLifecycle()
     val showSensitiveMedia by viewModel.sensitiveMedia.preference.collectAsStateWithLifecycle()
+    val readerList by viewModel.readerList.collectAsStateWithLifecycle()
     when (val current = state) {
         AppState.Loading -> Surface(Modifier.fillMaxSize()) {}
         AppState.SignedOut -> {
@@ -390,6 +395,7 @@ fun AppRoot(viewModel: AppViewModel = hiltViewModel()) {
             LocalMediaPrefetcher provides viewModel.mediaPrefetcher,
             LocalGifs provides viewModel.gifs,
             LocalShowSensitiveMedia provides (showSensitiveMedia == true),
+            LocalReaderList provides readerList,
         ) {
             ImageViewerHost {
                 NoteComposerScope(viewModel.noteComposer, viewModel.sharedContent) {

@@ -33,6 +33,8 @@
     <string name="reader_following">关注中</string>
     <string name="reader_topics_choose">话题</string>
     <string name="reader_topics_title">阅读器中的话题</string>
+    <string name="reader_show_list">以列表显示</string>
+    <string name="reader_show_magazine">以杂志显示</string>
     <string name="reader_topics_note">你选择的每个话题都会在这里获得一个单独的页面，位于“关注中”旁边。你也可以在“探索”中固定话题。</string>
     <string name="reader_topic_empty">这个话题下还没有文章。下拉可重试。</string>
     <string name="nav_reader">阅读器</string>

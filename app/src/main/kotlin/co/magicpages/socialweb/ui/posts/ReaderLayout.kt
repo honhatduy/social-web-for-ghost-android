@@ -4,7 +4,7 @@ import androidx.compose.runtime.Immutable
 
 /**
  * How an article shows in the Reader, like a news or magazine app rather than a social timeline:
- * no excerpt and no action buttons (the article's screen has them, and so does a long press).
+ * no action buttons (the article's screen has them, and so does a long press).
  */
 enum class ReaderStyle {
     /** The cover filling the card, the publication and the title over its foot. */
@@ -12,6 +12,9 @@ enum class ReaderStyle {
 
     /** The publication and the title, the cover small and square beside them. */
     Compact,
+
+    /** The list layout's row: [Compact] with the excerpt under the title, between dividers. */
+    Listed,
 }
 
 /** What one list item of the Reader draws: an article on its own, or two side by side. */
@@ -59,8 +62,15 @@ object ReaderLayout {
         }
     }
 
-    /** [items] laid out, keyed by the post each block draws at; with [pairs] off, every article on its own. */
-    fun arrange(items: List<FeedItem>, pairs: Boolean = true): ReaderMagazine {
+    /**
+     * [items] laid out, keyed by the post each block draws at; with [pairs] off, every article on its own.
+     * With [list], every article is a [ReaderStyle.Listed] row, in the order the feed has them.
+     */
+    fun arrange(items: List<FeedItem>, pairs: Boolean = true, list: Boolean = false): ReaderMagazine {
+        if (list) {
+            val rows = items.filter(::isMagazineArticle).associate { it.post.id to ReaderBlock.Single(it, ReaderStyle.Listed) }
+            return ReaderMagazine(rows, emptySet())
+        }
         val blocks = LinkedHashMap<String, ReaderBlock>()
         val absorbed = HashSet<String>()
         for (block in blocks(items, styles(items), pairs)) {

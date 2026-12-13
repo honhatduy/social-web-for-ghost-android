@@ -100,4 +100,14 @@ class ReaderLayoutTest {
         assertEquals(listOf("lead", "c1", "c2", "c3"), magazine.blocks.keys.toList())
         assertEquals(setOf("c4"), magazine.absorbed)
     }
+
+    @Test
+    fun `the list layout gives every article a row of its own, popular or not, and leaves notes to theirs`() {
+        val items = listOf(article("lead", likes = 9), article("c1"), article("c2"), article("c3"), article("c4"), note("n"), article("x", cover = false))
+
+        val list = ReaderLayout.arrange(items, list = true)
+
+        assertEquals(listOf("lead:L", "c1:L", "c2:L", "c3:L", "c4:L", "x:L"), list.blocks.values.toList().shape())
+        assertEquals(emptySet<String>(), list.absorbed)
+    }
 }

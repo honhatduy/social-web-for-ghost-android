@@ -33,6 +33,8 @@
     <string name="reader_following">Mengikuti</string>
     <string name="reader_topics_choose">Topik</string>
     <string name="reader_topics_title">Topik di Pembaca</string>
+    <string name="reader_show_list">Tampilkan sebagai daftar</string>
+    <string name="reader_show_magazine">Tampilkan sebagai majalah</string>
     <string name="reader_topics_note">Setiap topik yang Anda pilih mendapat halamannya sendiri di sini, di samping Mengikuti. Anda juga bisa menyematkan topik di Jelajahi.</string>
     <string name="reader_topic_empty">Belum ada artikel di topik ini. Tarik ke bawah untuk mencoba lagi.</string>
     <string name="nav_reader">Pembaca</string>

@@ -33,6 +33,8 @@
     <string name="reader_following">Volgend</string>
     <string name="reader_topics_choose">Onderwerpen</string>
     <string name="reader_topics_title">Onderwerpen in de lezer</string>
+    <string name="reader_show_list">Als lijst tonen</string>
+    <string name="reader_show_magazine">Als magazine tonen</string>
     <string name="reader_topics_note">Elk onderwerp dat je kiest krijgt hier een eigen pagina, naast Volgend. Je kunt een onderwerp ook vastzetten in Verkennen.</string>
     <string name="reader_topic_empty">Nog geen artikelen in dit onderwerp. Trek omlaag om het opnieuw te proberen.</string>
     <string name="nav_reader">Lezer</string>

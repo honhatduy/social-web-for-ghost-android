@@ -448,6 +448,21 @@ object AppIcons {
         symbol("ChevronRight", "M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z", autoMirror = true)
     }
 
+    val ViewAgenda: ImageVector by lazy {
+        symbol(
+            "ViewAgenda",
+            "M200-520q-33 0-56.5-23.5T120-600v-160q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v160q0 33-23.5 56.5T760-520H200Zm0-80h560v-160H200v160Zm0 480q-33 0-56.5-23.5T120-200v-160q0-33 23.5-56.5T200-440h560q33 0 56.5 23.5T840-360v160q0 33-23.5 56.5T760-120H200Zm0-80h560v-160H200v160Zm0-560v160-160Zm0 400v160-160Z",
+        )
+    }
+
+    val List: ImageVector by lazy {
+        symbol(
+            "List",
+            "M280-600v-80h560v80H280Zm0 160v-80h560v80H280Zm0 160v-80h560v80H280ZM160-600q-17 0-28.5-11.5T120-640q0-17 11.5-28.5T160-680q17 0 28.5 11.5T200-640q0 17-11.5 28.5T160-600Zm0 160q-17 0-28.5-11.5T120-480q0-17 11.5-28.5T160-520q17 0 28.5 11.5T200-480q0 17-11.5 28.5T160-440Zm0 160q-17 0-28.5-11.5T120-320q0-17 11.5-28.5T160-360q17 0 28.5 11.5T200-320q0 17-11.5 28.5T160-280Z",
+            autoMirror = true,
+        )
+    }
+
     // Symbols are drawn on a 960-unit grid whose y axis runs from -960 to 0.
     private fun symbol(name: String, pathData: String, autoMirror: Boolean = false) =
         ImageVector.Builder(name, 24.dp, 24.dp, 960f, 960f, autoMirror = autoMirror)

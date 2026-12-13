@@ -24,6 +24,7 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -34,6 +35,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.Layout
@@ -61,9 +63,15 @@ import co.magicpages.socialweb.ui.media.CropImage
 import co.magicpages.socialweb.ui.media.rememberFeedImageRequest
 import co.magicpages.socialweb.ui.theme.Gutter
 
-/** The Reader's articles laid out, and how tall its prominent cards are. */
+/** The Reader's articles laid out, how tall its prominent cards are, and whether it's the [list] layout. */
 @Immutable
-class ReaderPage(val magazine: ReaderMagazine, val prominentHeight: Dp)
+class ReaderPage(val magazine: ReaderMagazine, val prominentHeight: Dp, val list: Boolean) {
+    /** How an article draws before its layout has caught up with the list. */
+    val pendingStyle: ReaderStyle get() = if (list) ReaderStyle.Listed else ReaderStyle.Compact
+}
+
+/** Whether the Reader, and the topic lists that look like it, list articles as rows instead of a magazine. */
+val LocalReaderList = compositionLocalOf { false }
 
 /**
  * The Reader's layout for a list [width] by [height]. A prominent card is 4:3, but never taller than
@@ -73,10 +81,11 @@ class ReaderPage(val magazine: ReaderMagazine, val prominentHeight: Dp)
 @Composable
 internal fun rememberReaderPage(posts: LazyPagingItems<FeedItem>, width: Dp, height: Dp): ReaderPage {
     val pairs = LocalDensity.current.fontScale < LargeFontScale
-    val magazine by remember(posts, pairs) { derivedStateOf { ReaderLayout.arrange(posts.itemSnapshotList.items, pairs) } }
-    return remember(magazine, width, height) {
+    val list = LocalReaderList.current
+    val magazine by remember(posts, pairs, list) { derivedStateOf { ReaderLayout.arrange(posts.itemSnapshotList.items, pairs, list) } }
+    return remember(magazine, width, height, list) {
         val cardWidth = min(width, MaxContentWidth) - Gutter * 2
-        ReaderPage(magazine, min(cardWidth * 3 / 4, height * 0.6f))
+        ReaderPage(magazine, min(cardWidth * 3 / 4, height * 0.6f), list)
     }
 }
 
@@ -98,6 +107,7 @@ internal fun ReaderBlockView(block: ReaderBlock, callbacks: PostCallbacks, page:
                 avatarSize = 20.dp,
             )
             ReaderStyle.Compact -> CompactCard(block.item, callbacks, Modifier.padding(horizontal = Gutter - CompactInset))
+            ReaderStyle.Listed -> ListedRow(block.item, callbacks)
         }
         is ReaderBlock.TallPair -> Row(
             Modifier.padding(horizontal = Gutter, vertical = 8.dp),
@@ -195,6 +205,46 @@ private fun CompactCard(item: FeedItem, callbacks: PostCallbacks, modifier: Modi
                     CompactCoverSize,
                     Modifier.border(0.5.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape),
                 )
+            }
+        }
+    }
+}
+
+/**
+ * A row of the list layout, like an RSS reader's: the publication and date, the title and the excerpt,
+ * the cover small and square beside them. Under a content warning the excerpt is left out, as the
+ * cover is blurred: the article's own screen asks before showing either.
+ */
+@Composable
+private fun ListedRow(item: FeedItem, callbacks: PostCallbacks) {
+    val post = item.post
+    val excerpt = (post.summary?.takeIf { it.isNotBlank() } ?: post.excerpt).takeIf { post.contentWarning.isNullOrBlank() }
+    ReaderCardFrame(item, callbacks, RectangleShape, Modifier.fillMaxWidth()) {
+        Row(
+            Modifier.padding(horizontal = Gutter, vertical = 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Publication(item, 18.dp, onImage = false)
+                Text(
+                    post.title,
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+                    maxLines = 3,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                if (!excerpt.isNullOrBlank()) {
+                    Text(
+                        excerpt,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 3,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                if (item.reposters.isNotEmpty()) RepostContext(item.reposters, callbacks.openProfile)
+            }
+            if (!post.featureImageUrl.isNullOrBlank()) {
+                Cover(post, Modifier.padding(top = 4.dp).size(CompactCoverSize).clip(MaterialTheme.shapes.medium))
             }
         }
     }

@@ -33,6 +33,8 @@
     <string name="reader_following">المتابَعون</string>
     <string name="reader_topics_choose">المواضيع</string>
     <string name="reader_topics_title">المواضيع في القارئ</string>
+    <string name="reader_show_list">عرض كقائمة</string>
+    <string name="reader_show_magazine">عرض كمجلة</string>
     <string name="reader_topics_note">كل موضوع تختاره يحصل على صفحة خاصة به هنا بجانب «المتابَعون». يمكنك أيضًا تثبيت موضوع من «استكشاف».</string>
     <string name="reader_topic_empty">لا توجد مقالات في هذا الموضوع بعد. اسحب لأسفل لإعادة المحاولة.</string>
     <string name="nav_reader">القارئ</string>

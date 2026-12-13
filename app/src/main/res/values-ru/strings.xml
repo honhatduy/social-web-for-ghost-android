@@ -33,6 +33,8 @@
     <string name="reader_following">Подписки</string>
     <string name="reader_topics_choose">Темы</string>
     <string name="reader_topics_title">Темы в чтении</string>
+    <string name="reader_show_list">Показать списком</string>
+    <string name="reader_show_magazine">Показать как журнал</string>
     <string name="reader_topics_note">У каждой выбранной темы здесь будет своя страница рядом с подписками. Закрепить тему можно и в разделе «Обзор».</string>
     <string name="reader_topic_empty">В этой теме пока нет статей. Потяните вниз, чтобы повторить.</string>
     <string name="nav_reader">Чтение</string>

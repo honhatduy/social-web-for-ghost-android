@@ -33,6 +33,8 @@
     <string name="reader_following">Sledované</string>
     <string name="reader_topics_choose">Témata</string>
     <string name="reader_topics_title">Témata ve čtečce</string>
+    <string name="reader_show_list">Zobrazit jako seznam</string>
+    <string name="reader_show_magazine">Zobrazit jako časopis</string>
     <string name="reader_topics_note">Každé téma, které vyberete, tu dostane vlastní stránku vedle Sledovaných. Témata můžete připnout i na kartě Objevovat.</string>
     <string name="reader_topic_empty">V tomto tématu zatím nejsou žádné články. Přetažením dolů to zkusíte znovu.</string>
     <string name="nav_reader">Čtečka</string>

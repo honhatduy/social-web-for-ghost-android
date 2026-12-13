@@ -33,6 +33,8 @@
     <string name="reader_following">フォロー中</string>
     <string name="reader_topics_choose">トピック</string>
     <string name="reader_topics_title">リーダーのトピック</string>
+    <string name="reader_show_list">リストで表示</string>
+    <string name="reader_show_magazine">マガジンで表示</string>
     <string name="reader_topics_note">選んだトピックごとに、「フォロー中」の隣に専用のページができます。「探索」からトピックを固定することもできます。</string>
     <string name="reader_topic_empty">このトピックにはまだ記事がありません。下にスワイプしてもう一度お試しください。</string>
     <string name="nav_reader">リーダー</string>

@@ -43,10 +43,10 @@ fun CollectMessages(messages: Flow<Int>, snackbar: SnackbarHostState) {
 
 /**
  * A paged post list, followed by its loading/retry footer. Posts are flat rows split by dividers;
- * with [reader] (the Reader), articles are laid out as a magazine instead. A "caught up" line goes
- * above the post [caughtUpAbove], unless that post is the first. A [header] is drawn above the first
- * post, inside that post's own item: a list item of its own would shift every index the list's
- * position is saved and restored by.
+ * with [reader] (the Reader), articles are laid out as a magazine, or as rows of their own in its
+ * list layout. A "caught up" line goes above the post [caughtUpAbove], unless that post is the first.
+ * A [header] is drawn above the first post, inside that post's own item: a list item of its own would
+ * shift every index the list's position is saved and restored by.
  */
 fun LazyListScope.feedItems(
     posts: LazyPagingItems<FeedItem>,
@@ -56,6 +56,7 @@ fun LazyListScope.feedItems(
     header: (@Composable () -> Unit)? = null,
 ) {
     val magazine = reader?.magazine
+    val pendingStyle = reader?.pendingStyle ?: ReaderStyle.Compact
     items(
         count = posts.itemCount,
         key = posts.itemKey { it.post.id },
@@ -63,7 +64,7 @@ fun LazyListScope.feedItems(
             when {
                 magazine == null || !ReaderLayout.isMagazineArticle(item) -> "row"
                 item.post.id in magazine.absorbed -> "absorbed"
-                else -> magazine.blocks[item.post.id]?.contentType ?: ReaderStyle.Compact
+                else -> magazine.blocks[item.post.id]?.contentType ?: pendingStyle
             }
         },
     ) { index ->
@@ -73,8 +74,8 @@ fun LazyListScope.feedItems(
         val block = if (reader != null && ReaderLayout.isMagazineArticle(item)) {
             // Drawn with the post its pair starts at; an empty item keeps this post's place in the list.
             if (item.post.id in reader.magazine.absorbed) return@items
-            // Not laid out yet (the list changed a moment before its layout did): a compact card meanwhile.
-            reader.magazine.blocks[item.post.id] ?: ReaderBlock.Single(item, ReaderStyle.Compact)
+            // Not laid out yet (the list changed a moment before its layout did): drawn in its usual style meanwhile.
+            reader.magazine.blocks[item.post.id] ?: ReaderBlock.Single(item, pendingStyle)
         } else {
             null
         }
@@ -83,7 +84,11 @@ fun LazyListScope.feedItems(
         Column(Modifier.widthIn(max = MaxContentWidth).fillMaxWidth()) {
             if (index == 0) header?.invoke()
             if (reader != null && block != null) {
-                if (caughtUp) CaughtUpLine()
+                when {
+                    caughtUp -> CaughtUpLine()
+                    // The list layout's rows are split like the timeline's.
+                    index > 0 && reader.list -> HorizontalDivider()
+                }
                 ReaderBlockView(block, callbacks, reader)
             } else {
                 when {

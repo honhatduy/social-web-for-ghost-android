@@ -33,6 +33,8 @@
     <string name="reader_following">Obserwowani</string>
     <string name="reader_topics_choose">Tematy</string>
     <string name="reader_topics_title">Tematy w czytniku</string>
+    <string name="reader_show_list">Pokaż jako listę</string>
+    <string name="reader_show_magazine">Pokaż jako magazyn</string>
     <string name="reader_topics_note">Każdy wybrany temat dostaje tu własną stronę obok Obserwowanych. Temat możesz też przypiąć w zakładce Odkrywaj.</string>
     <string name="reader_topic_empty">W tym temacie nie ma jeszcze artykułów. Pociągnij w dół, aby spróbować ponownie.</string>
     <string name="nav_reader">Czytnik</string>
