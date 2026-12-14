@@ -1,0 +1,2 @@
+• El Lector puede mostrar los artículos como lista, cada uno con su extracto y una portada pequeña. El botón junto a tu foto de perfil cambia entre lista y revista.
+• La app ya no se cierra con un sitio que redirige a sí mismo.

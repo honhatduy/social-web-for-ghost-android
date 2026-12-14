@@ -1,0 +1,2 @@
+• Mục Đọc giờ có thể hiện bài viết dạng danh sách, mỗi bài kèm đoạn trích và ảnh bìa nhỏ. Nút cạnh ảnh hồ sơ chuyển giữa danh sách và tạp chí.
+• Ứng dụng không còn bị văng khi trang tự chuyển hướng về chính nó.

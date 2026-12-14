@@ -1,0 +1,2 @@
+• Lukija voi näyttää artikkelit luettelona, jokaisessa ote ja pieni kansikuva. Profiilikuvasi vieressä oleva painike vaihtaa luettelon ja lehden välillä.
+• Sovellus ei enää kaadu sivustolla, joka ohjaa itseensä.

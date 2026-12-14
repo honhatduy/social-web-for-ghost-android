@@ -1,0 +1,2 @@
+• O Leitor pode mostrar os artigos como lista, cada um com seu resumo e uma capa pequena. O botão ao lado da sua foto de perfil alterna entre lista e revista.
+• O app não fecha mais com um site que redireciona para ele mesmo.

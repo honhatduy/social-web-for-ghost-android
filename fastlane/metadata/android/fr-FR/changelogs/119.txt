@@ -1,0 +1,2 @@
+• Le Lecteur peut afficher les articles en liste, chacun avec son extrait et une petite image. Le bouton à côté de ta photo de profil passe de la liste au magazine.
+• L'app ne plante plus avec un site qui redirige vers lui-même.

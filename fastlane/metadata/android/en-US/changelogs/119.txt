@@ -1,0 +1,2 @@
+• The Reader can show articles as a list, each with its excerpt and a small cover. The button next to your profile picture switches between list and magazine.
+• The app no longer crashes on a site that redirects to itself.

@@ -1,0 +1,2 @@
+• Läsare kan visa artiklar som en lista, var och en med utdrag och en liten bild. Knappen bredvid din profilbild växlar mellan lista och magasin.
+• Appen kraschar inte längre på en webbplats som omdirigerar till sig själv.

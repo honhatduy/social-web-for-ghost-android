@@ -1,0 +1,2 @@
+• De Lezer kan artikelen als lijst tonen, elk met een fragment en een kleine afbeelding. De knop naast je profielfoto wisselt tussen lijst en magazine.
+• De app crasht niet meer bij een site die naar zichzelf doorverwijst.

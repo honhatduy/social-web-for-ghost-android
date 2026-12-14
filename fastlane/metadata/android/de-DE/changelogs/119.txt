@@ -1,0 +1,2 @@
+• Der Reader kann Artikel als Liste zeigen, jeweils mit Auszug und kleinem Titelbild. Der Knopf neben deinem Profilbild wechselt zwischen Liste und Magazin.
+• Die App stürzt nicht mehr ab, wenn eine Website auf sich selbst weiterleitet.

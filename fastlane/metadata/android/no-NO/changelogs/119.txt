@@ -1,0 +1,2 @@
+• Leser kan vise artikler som en liste, hver med utdrag og et lite bilde. Knappen ved siden av profilbildet bytter mellom liste og magasin.
+• Appen krasjer ikke lenger på et nettsted som videresender til seg selv.

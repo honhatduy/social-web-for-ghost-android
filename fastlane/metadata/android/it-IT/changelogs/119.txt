@@ -1,0 +1,2 @@
+• Il Lettore può mostrare gli articoli come elenco, ognuno con estratto e una piccola copertina. Il pulsante accanto alla foto del profilo passa tra elenco e rivista.
+• L'app non si chiude più con un sito che reindirizza a sé stesso.

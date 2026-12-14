@@ -1,0 +1,2 @@
+• Pembaca bisa menampilkan artikel sebagai daftar, masing-masing dengan cuplikan dan sampul kecil. Tombol di samping foto profil beralih antara daftar dan majalah.
+• Aplikasi tidak lagi mogok pada situs yang mengalihkan ke dirinya sendiri.

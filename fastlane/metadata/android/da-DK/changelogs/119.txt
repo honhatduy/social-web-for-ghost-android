@@ -1,0 +1,2 @@
+• Læser kan vise artikler som en liste, hver med uddrag og et lille billede. Knappen ved siden af dit profilbillede skifter mellem liste og magasin.
+• Appen går ikke længere ned på et websted, der omdirigerer til sig selv.

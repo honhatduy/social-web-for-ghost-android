@@ -1,0 +1,2 @@
+• Čtečka umí zobrazit články jako seznam, každý s úryvkem a malým obrázkem. Tlačítko vedle profilové fotky přepíná mezi seznamem a časopisem.
+• Aplikace už nespadne na webu, který přesměrovává sám na sebe.

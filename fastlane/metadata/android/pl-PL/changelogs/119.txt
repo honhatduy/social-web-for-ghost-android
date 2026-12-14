@@ -1,0 +1,2 @@
+• Czytnik może pokazywać artykuły jako listę, każdy z fragmentem i małą okładką. Przycisk obok zdjęcia profilowego przełącza między listą a magazynem.
+• Aplikacja nie zawiesza się już na stronie, która przekierowuje sama na siebie.

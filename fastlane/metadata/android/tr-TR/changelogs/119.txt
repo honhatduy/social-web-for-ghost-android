@@ -1,0 +1,2 @@
+• Okuyucu makaleleri liste olarak gösterebiliyor; her birinde özet ve küçük bir kapak var. Profil fotoğrafının yanındaki düğme liste ile dergi arasında geçiş yapar.
+• Uygulama artık kendine yönlendiren bir sitede çökmüyor.
