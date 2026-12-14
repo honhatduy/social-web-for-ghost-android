@@ -231,6 +231,8 @@ private fun ListedRow(item: FeedItem, callbacks: PostCallbacks) {
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
                     maxLines = 3,
                     overflow = TextOverflow.Ellipsis,
+                    // Full width, so a short title aligns by its own script, not hugging the layout's start edge.
+                    modifier = Modifier.fillMaxWidth(),
                 )
                 if (!excerpt.isNullOrBlank()) {
                     Text(
@@ -239,6 +241,7 @@ private fun ListedRow(item: FeedItem, callbacks: PostCallbacks) {
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 3,
                         overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.fillMaxWidth(),
                     )
                 }
                 if (item.reposters.isNotEmpty()) RepostContext(item.reposters, callbacks.openProfile)
